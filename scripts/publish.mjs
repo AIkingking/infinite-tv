@@ -34,6 +34,7 @@ const val = (f, d) => {
 const DRY = has("--dry-run");
 const SKIP_BUILD = has("--skip-build");
 const NO_RELEASE = has("--no-release");
+const NO_INSTALLER = has("--no-installer");
 const APP_NAME = "无限TV";
 
 // ---------- 工具 ----------
@@ -139,6 +140,23 @@ if (existsSync(zipPath) && !DRY) {
 run(SEVEN_ZIP, ["a", "-tzip", "-mx=5", zipPath, join(distDir, "*"), "-bso0", "-bsp0"]);
 if (!DRY) ok(`压缩完成 ${(statSync(zipPath).size / 1048576).toFixed(1)} MB`);
 
+// 2.5 生成 Windows 安装器
+const setupName = `WuxianTV-Setup-${version}-x64.exe`;
+const setupPath = join(ROOT, "release", "installer", setupName);
+if (!NO_INSTALLER) {
+    log("生成 Windows 安装器（NSIS）");
+    const cleanEnv = { ...process.env };
+    delete cleanEnv.NODE_OPTIONS; // 环境注入的 shim 会拦截 vite/packager 清理输出目录
+    run("npx", ["electron-builder", "--win", "nsis", "--prepackaged", distDir, "--config", "electron-builder.yml", "--publish", "never"], {
+        shell: true,
+        env: {
+            ...cleanEnv,
+            ELECTRON_BUILDER_BINARIES_MIRROR: "https://npmmirror.com/mirrors/electron-builder-binaries/",
+        },
+    });
+    if (!DRY && existsSync(setupPath)) ok(`安装器就绪 ${(statSync(setupPath).size / 1048576).toFixed(1)} MB`);
+}
+
 // 3. 提交推送
 log("提交并推送源码");
 const dirty = runCapture("git", ["status", "--porcelain"]);
@@ -204,18 +222,26 @@ if (DRY) {
 }
 
 // 5. 上传安装包
-log(`上传 ${zipName}（${(statSync(zipPath).size / 1048576).toFixed(1)} MB）`);
+// 5. 上传产物（安装版 + 免安装版）
+const uploads = [{ path: zipPath, name: zipName, type: "application/zip" }];
+if (!NO_INSTALLER && existsSync(setupPath)) {
+    uploads.push({ path: setupPath, name: setupName, type: "application/octet-stream" });
+}
 const token = resolveToken();
-execFileSync(
-    "curl",
-    [
-        "-s", "-X", "POST",
-        "-H", `Authorization: Bearer ${token}`,
-        "-H", "Content-Type: application/zip",
-        "--data-binary", `@${zipPath}`,
-        `${release.upload_url.split("{")[0]}?name=${encodeURIComponent(zipName)}`,
-    ],
-    { cwd: ROOT, stdio: "inherit" }
-);
+for (const item of uploads) {
+    const sizeMB = (statSync(item.path).size / 1048576).toFixed(1);
+    log(`上传 ${item.name}（${sizeMB} MB）`);
+    execFileSync(
+        "curl",
+        [
+            "-s", "-X", "POST",
+            "-H", `Authorization: Bearer ${token}`,
+            "-H", `Content-Type: ${item.type}`,
+            "--data-binary", `@${item.path}`,
+            `${release.upload_url.split("{")[0]}?name=${encodeURIComponent(item.name)}`,
+        ],
+        { cwd: ROOT, stdio: "inherit" }
+    );
+}
 
 ok(`\n发布完成: https://github.com/${OWNER}/${REPO}/releases/tag/${tag}\n`);

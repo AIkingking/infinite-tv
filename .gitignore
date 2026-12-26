@@ -28,3 +28,7 @@ app-shot.png
 
 # 发布凭据（不入库）
 .env.publish
+
+# CI 工作流暂不入库（需 workflow scope 才能推送）
+# 权限到位后删除此行
+.github/workflows/
