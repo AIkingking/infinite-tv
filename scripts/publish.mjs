@@ -78,7 +78,7 @@ function resolveVersion() {
     die("找不到 VERSION 文件，请用 --version 指定版本号");
 }
 
-async function ghApi(method, path, body) {
+async function ghApi(method, path, body, { soft = false } = {}) {
     const token = resolveToken();
     if (!token) die("缺少 GITHUB_TOKEN（环境变量或 .env.publish）");
     const res = await fetch(`https://api.github.com${path}`, {
@@ -98,7 +98,10 @@ async function ghApi(method, path, body) {
     } catch {
         die(`GitHub API 返回非 JSON: ${text.slice(0, 200)}`);
     }
-    if (!res.ok) die(`GitHub API ${method} ${path} 失败 (${res.status}): ${json.message ?? text.slice(0, 200)}`);
+    if (!res.ok) {
+        if (soft && res.status === 404) return null;
+        die(`GitHub API ${method} ${path} 失败 (${res.status}): ${json.message ?? text.slice(0, 200)}`);
+    }
     return json;
 }
 
@@ -185,12 +188,7 @@ if (NO_RELEASE) {
 
 // 4. Release
 log("检查 Release");
-let release = null;
-try {
-    release = await ghApi("GET", `/repos/${OWNER}/${REPO}/releases/tags/${tag}`);
-} catch {
-    /* 不存在则创建 */
-}
+let release = await ghApi("GET", `/repos/${OWNER}/${REPO}/releases/tags/${tag}`, undefined, { soft: true });
 
 if (release) {
     warn(`Release ${tag} 已存在，仅上传/替换安装包`);
