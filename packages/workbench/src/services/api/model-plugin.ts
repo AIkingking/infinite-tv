@@ -1,4 +1,5 @@
 import { network } from "@workbench/services/network/runtime";
+import { responseBlob } from "@workbench/lib/response-blob";
 import { modelCapabilityLabels } from "@workbench/constant/labels";
 import { runScript, type ScriptHost } from "@infinite-canvas/model-runtime/script";
 import { assertCallScript, toModelError } from "@infinite-canvas/model-runtime/execute";
@@ -60,7 +61,7 @@ export function createBrowserScriptHost(signal?: AbortSignal): ScriptHost {
         try {
             const response = await fetch(network.url(source), { signal });
             if (!response.ok) throw new Error("Media request failed", { cause: response });
-            return await response.blob();
+            return await responseBlob(response);
         } catch (error) {
             signal?.throwIfAborted();
             if (error instanceof DOMException && error.name === "AbortError") throw error;

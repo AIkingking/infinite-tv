@@ -1,5 +1,6 @@
 import { StorageError, type StorageRecord } from "@infinite-canvas/shared/storage-data";
 import { requestStorage } from "@workbench/lib/storage-request";
+import { responseBlob } from "@workbench/lib/response-blob";
 import type { StorageInspectionAdapter } from "./runtime";
 
 export function createHttpStorageInspection(): StorageInspectionAdapter {
@@ -15,14 +16,14 @@ export function createHttpStorageInspection(): StorageInspectionAdapter {
         async read(category, key) {
             const binary = category === "images" || category === "media";
             const response = await requestStorage(`/api/${binary ? "assets" : "storage"}/${encodeURIComponent(category)}/${encodeURIComponent(key)}`);
-            if (binary) return response.blob();
+            if (binary) return responseBlob(response);
             const record = await response.json() as StorageRecord | null;
             if (!record || record.value === null) throw new StorageError("STORAGE_UNAVAILABLE");
             return record.value;
         },
         async preview(key) {
             const response = await requestStorage(`/api/storage-inspection/images/${encodeURIComponent(key)}/preview`, undefined, true);
-            return response.status === 200 ? response.blob() : null;
+            return response.status === 200 ? responseBlob(response) : null;
         },
         async openFolder() { await requestStorage("/api/storage-inspection/open-folder", { method: "POST" }); },
         async cleanup() { return (await requestStorage("/api/storage-inspection/cleanup", { method: "POST" })).json(); },

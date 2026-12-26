@@ -3,6 +3,7 @@ import { storedAssetFromUrl } from "@workbench/lib/media-source";
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 import { PluginError } from "@infinite-canvas/shared/plugins";
 import { storage } from "@workbench/services/storage/runtime";
+import { responseBlob } from "@workbench/lib/response-blob";
 import { nanoid } from "nanoid";
 import { getThumbnailDimensions } from "@workbench/lib/image-thumbnail";
 
@@ -58,7 +59,7 @@ export async function readMediaBlob(storageKey: string | undefined, url: string 
         const response = await fetch(network.url(url), { signal });
         signal?.throwIfAborted();
         if (!response.ok) throw new PluginError("PLUGIN_OPERATION_FAILED");
-        return await response.blob();
+        return await responseBlob(response);
     } finally { signal?.throwIfAborted(); }
 }
 

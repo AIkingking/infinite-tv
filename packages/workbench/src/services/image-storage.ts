@@ -1,4 +1,5 @@
 import { network } from "@workbench/services/network/runtime";
+import { responseBlob } from "@workbench/lib/response-blob";
 import { storedAssetFromUrl } from "@workbench/lib/media-source";
 import { storage } from "@workbench/services/storage/runtime";
 import { PluginError } from "@infinite-canvas/shared/plugins";
@@ -104,7 +105,7 @@ export async function fetchImageBlob(url: string, options?: ImageReadOptions) {
     try {
         const response = await fetch(network.url(url), { signal: controller.signal });
         if (!response.ok) throw namedError(IMAGE_RESPONSE_ERROR);
-        return await response.blob();
+        return await responseBlob(response);
     } catch (error) {
         if (timedOut) throw namedError(IMAGE_TIMEOUT_ERROR);
         if (options?.signal?.aborted) throw abortReason(options.signal);

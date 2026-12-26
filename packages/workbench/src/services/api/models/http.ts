@@ -1,4 +1,5 @@
 import { createParser } from "eventsource-parser";
+import { responseBlob } from "@workbench/lib/response-blob";
 import { assertModelTaskTarget, modelAssetUrl, modelErrorMessages, ModelExecutionError, type LocalModelRequest, type ModelAsset, type ModelErrorCode, type ModelMediaInput, type ModelSource, type ModelStreamEvent, type ModelTask } from "@infinite-canvas/shared/model-http";
 import type { ModelCall, ModelTextEvent } from "@infinite-canvas/shared/model-execution";
 import { storage } from "@workbench/services/storage/runtime";
@@ -237,7 +238,7 @@ export function createHttpModels(): ModelAdapter {
             const response = await fetch(input.url, { signal });
             if (!response.ok) throw new ModelExecutionError("MODEL_REFERENCE_MISSING");
             const key = `reference:${crypto.randomUUID()}`;
-            await storage[collection].setItem(key, await response.blob());
+            await storage[collection].setItem(key, await responseBlob(response));
             signal?.throwIfAborted();
             return { collection, key };
         } catch {

@@ -1,5 +1,6 @@
 import { appDatabase } from "@workbench/utils/indexed-db";
 import { requestStorage } from "@workbench/lib/storage-request";
+import { responseBlob } from "@workbench/lib/response-blob";
 import localforage from "localforage";
 import type { StorageAdapter, StorageCollection } from "@infinite-canvas/shared/storage";
 import { encodeArchiveInstall } from "@infinite-canvas/shared/work-archive";
@@ -98,7 +99,7 @@ export function createHttpStorage(): StorageAdapter {
             async getItem<T>(key: string) {
                 if (binary) {
                     const response = await requestStorage(`/api/assets/${encodeURIComponent(name)}/${encodeURIComponent(key)}`, undefined, true);
-                    return (response.status === 200 ? await response.blob() : null) as T | null;
+                    return (response.status === 200 ? await responseBlob(response) : null) as T | null;
                 }
                 const record = await read(key);
                 return record && record.value !== null ? record.value as T : null;
@@ -114,7 +115,7 @@ export function createHttpStorage(): StorageAdapter {
                 let index = 0;
                 for (const record of records) {
                     if (record.value === null) continue;
-                    const value = binary ? await (await request(`/api/assets/${encodeURIComponent(name)}/${encodeURIComponent(record.key)}`)).blob() : record.value;
+                    const value = binary ? await responseBlob(await request(`/api/assets/${encodeURIComponent(name)}/${encodeURIComponent(record.key)}`)) : record.value;
                     const returned = iterator(value as T, record.key, ++index);
                     if (returned !== undefined) return returned;
                 }

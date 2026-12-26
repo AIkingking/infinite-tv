@@ -13,6 +13,10 @@ function bootLog(message) {
 }
 bootLog(`main.mjs loaded, packaged=${app.isPackaged}, execPath=${process.execPath}`);
 
+// Electron 会把应用名写进 User-Agent，中文名（无限TV）不是 ISO-8859-1，浏览器 Headers 会直接拒绝带它的请求头；
+// Agent 文本请求会把 navigator.userAgent 拼进 user-agent 头，导致所有 Agent 运行失败。这里把应用名换成 ASCII 名称。
+app.userAgentFallback = app.userAgentFallback.split(app.getName()).join("WuxianTV").replace(/[^\x20-\x7E]+/g, "");
+
 let host;
 let window;
 let stopping = false;
