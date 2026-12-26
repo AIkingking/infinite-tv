@@ -14,7 +14,9 @@
     "dev:web": "pnpm --filter @infinite-canvas/web dev",
     "build:web": "pnpm --filter @infinite-canvas/web build",
     "dev:desktop": "pnpm --filter @infinite-canvas/desktop dev",
-    "build:desktop": "pnpm --filter @infinite-canvas/desktop build"
+    "build:desktop": "pnpm --filter @infinite-canvas/desktop build",
+    "publish": "node scripts/publish.mjs",
+    "publish:draft": "node scripts/publish.mjs --dry-run"
   },
   "devDependencies": {
     "eslint": "^10.13.0",
