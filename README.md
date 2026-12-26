@@ -13,9 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/langking1982/infinite-tv/releases"><img src="https://img.shields.io/github/v/release/langking1982/infinite-tv?style=flat-square&label=release" alt="Release"></a>
+  <a href="https://github.com/AIkingking/infinite-tv/releases"><img src="https://img.shields.io/github/v/release/AIkingking/infinite-tv?style=flat-square&label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f97316?style=flat-square" alt="License"></a>
-  <a href="https://github.com/langking1982/infinite-tv/issues"><img src="https://img.shields.io/badge/issues-welcome-2b6de8?style=flat-square" alt="Issues"></a>
+  <a href="https://github.com/AIkingking/infinite-tv/issues"><img src="https://img.shields.io/badge/issues-welcome-2b6de8?style=flat-square" alt="Issues"></a>
 </p>
 
 ---
@@ -41,7 +41,7 @@
 
 ## 安装
 
-从 [Releases](https://github.com/langking1982/infinite-tv/releases) 下载最新的 `无限TV-v*-win32-x64.zip`。
+从 [Releases](https://github.com/AIkingking/infinite-tv/releases) 下载最新的 `无限TV-v*-win32-x64.zip`。
 
 1. 解压 `无限TV-win32-x64.zip`
 2. 双击 `无限TV.exe`

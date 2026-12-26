@@ -13,7 +13,7 @@ description: 在用户的 Windows 或 macOS 电脑上安装「无限TV」桌面�
 - 数据全部在本机，不经过任何服务器
 - **不预置任何第三方 API**，模型渠道由用户自己填写
 
-仓库：https://github.com/langking1982/infinite-tv
+仓库：https://github.com/AIkingking/infinite-tv
 
 ## 安装流程
 
@@ -33,7 +33,7 @@ Windows 上也可以用 PowerShell：`$env:PROCESSOR_ARCHITECTURE`（AMD64 / ARM
 不要硬编码版本号，从最新 Release 里查：
 
 ```bash
-curl -sL https://api.github.com/repos/langking1982/infinite-tv/releases/latest
+curl -sL https://api.github.com/repos/AIkingking/infinite-tv/releases/latest
 ```
 
 按平台挑对应的 asset：
@@ -141,6 +141,6 @@ open -a "无限TV"
 
 ## 边界
 
-- 只从 `github.com/langking1982/infinite-tv` 的官方 Release 下载，不要用第三方镜像或个人转发的安装包
+- 只从 `github.com/AIkingking/infinite-tv` 的官方 Release 下载，不要用第三方镜像或个人转发的安装包
 - 不代替用户配置 API 密钥，也不要索取他们的密钥
 - 安装失败时如实报告，不要假装成功

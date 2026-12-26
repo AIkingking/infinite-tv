@@ -1,9 +1,9 @@
 {
   "name": "infinite-tv-workspace",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "description": "无限TV —— 本地优先的 AI 创作工作台",
-  "author": "langking1982",
+  "author": "AIkingking",
   "type": "module",
   "packageManager": "pnpm@12.6.0",
   "scripts": {
@@ -29,8 +29,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/langking1982/infinite-tv.git"
+    "url": "https://github.com/AIkingking/infinite-tv.git"
   },
-  "homepage": "https://github.com/langking1982/infinite-tv",
+  "homepage": "https://github.com/AIkingking/infinite-tv",
   "license": "MIT"
 }

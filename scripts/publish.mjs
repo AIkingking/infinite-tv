@@ -19,7 +19,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const OWNER = "langking1982";
+const OWNER = "AIkingking";
 const REPO = "infinite-tv";
 const SEVEN_ZIP = "C:\\Program Files\\7-Zip\\7z.exe";
 
