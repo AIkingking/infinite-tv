@@ -17,7 +17,8 @@ try {
         tmpdir: "G:\\bt",
         asar: false, prune: false, overwrite: true,
         afterCopy: [async ({ buildPath }) => {
-            execFileSync("pnpm", ["--filter", "@basketikun/infinite-canvas", "deploy", "--prod", "--ignore-scripts", join(buildPath, "cli")], {
+            // node-linker=hoisted：部署出无符号链接的平铺 node_modules，这样 NSIS 安装器/zip 解压后依赖才不会丢（默认 .pnpm 链接布局在安装后 open 等包的依赖解析不到）。
+            execFileSync("pnpm", ["--filter", "@basketikun/infinite-canvas", "deploy", "--prod", "--ignore-scripts", "--config.node-linker=hoisted", join(buildPath, "cli")], {
                 cwd: fileURLToPath(new URL("../../", import.meta.url)), stdio: "inherit", shell: true,
             });
         }],

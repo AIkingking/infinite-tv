@@ -140,7 +140,8 @@ if (!DRY) mkdirSync(releaseDir, { recursive: true });
 if (existsSync(zipPath) && !DRY) {
     warn(`${zipName} 已存在，将覆盖`);
 }
-run(SEVEN_ZIP, ["a", "-tzip", "-mx=5", zipPath, join(distDir, "*"), "-bso0", "-bsp0"]);
+// -mx=1：低内存压缩。本机内存紧张时 -mx=5 会让 7z 报 Can't allocate required memory 而失败。
+run(SEVEN_ZIP, ["a", "-tzip", "-mx=1", zipPath, join(distDir, "*"), "-bso0", "-bsp0"]);
 if (!DRY) ok(`压缩完成 ${(statSync(zipPath).size / 1048576).toFixed(1)} MB`);
 
 // 2.5 生成 Windows 安装器
