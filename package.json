@@ -1,11 +1,13 @@
 {
   "name": "infinite-tv-workspace",
+  "version": "1.1.0",
   "private": true,
+  "description": "无限TV —— 本地优先的 AI 创作工作台",
+  "author": "langking1982",
   "type": "module",
   "packageManager": "pnpm@12.6.0",
   "scripts": {
     "dev": "pnpm --filter @basketikun/infinite-canvas dev",
-    "dev:docs": "pnpm --dir apps/docs dev",
     "build:node-plugins": "pnpm --filter './plugins/{multi-format-renderer,panorama}' run build",
     "build:cli": "pnpm --filter @basketikun/infinite-canvas build",
     "test": "pnpm -r --if-present test",
@@ -19,12 +21,12 @@
     "publish:draft": "node scripts/publish.mjs --dry-run"
   },
   "devDependencies": {
+    "electron-builder": "^26.18.0",
     "eslint": "^10.13.0",
-    "typescript-eslint": "^8.72.1",
+    "tsx": "^4.19.0",
     "typescript": "^6.0.3",
-    "tsx": "^4.19.0"
+    "typescript-eslint": "^8.72.1"
   },
-  "description": "无限TV —— 本地优先的无限画布 AI 创作工作台",
   "repository": {
     "type": "git",
     "url": "https://github.com/langking1982/infinite-tv.git"

@@ -1,0 +1,53 @@
+appId: com.wuxiantv.desktop
+productName: 无限TV
+copyright: Copyright © 2026 无限TV
+
+# --prepackaged 模式下 electron-builder 无法自行探测版本，显式指定
+electronVersion: 45.2.1
+
+directories:
+  output: release/installer
+  buildResources: apps/desktop
+
+# 直接用 @electron/packager 的产物打包安装器（--prepackaged 模式下生效）
+files:
+  - "**/*"
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: apps/desktop/icon.ico
+  artifactName: WuxianTV-Setup-${version}-x64.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 无限TV
+  uninstallDisplayName: 无限TV
+  installerIcon: apps/desktop/icon.ico
+  uninstallerIcon: apps/desktop/icon.ico
+  installerHeaderIcon: apps/desktop/icon.ico
+  deleteAppDataOnUninstall: false
+  language: "2052"
+  artifactName: WuxianTV-Setup-${version}-x64.${ext}
+
+# macOS 目标（需在 macOS 或 CI 的 macos runner 上执行，Windows 上无法可靠构建）
+mac:
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  icon: apps/desktop/icon.png
+  category: public.app-category.video
+  artifactName: WuxianTV-${version}-${arch}.${ext}
+  darkModeSupport: true
+
+dmg:
+  title: 无限TV ${version}
+  window:
+    width: 540
+    height: 380
