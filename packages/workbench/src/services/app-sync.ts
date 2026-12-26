@@ -36,7 +36,7 @@ type Domain<T extends { id: string }> = {
     confirm?(): Promise<void>;
 };
 const manifestSchema = z.object({
-    app: z.literal("infinite-canvas"), version: z.literal(2), domain: z.string(), exportedAt: z.string(),
+    app: z.literal("wuxiantv"), version: z.literal(2), domain: z.string(), exportedAt: z.string(),
     data: z.record(z.unknown()), files: z.array(syncFileSchema),
 }).strict();
 const deletionSchema = z.array(z.object({ id: z.string().min(1), deletedAt: z.string().refine((time) => Number.isFinite(Date.parse(time))) }).strict());
@@ -312,7 +312,7 @@ async function syncDomain<T extends { id: string }>(entry: SyncEntry, domain: Do
         }
         await confirmSnapshot();
         const data = { [domain.field]: outgoing, ...(hasDeletions && { deleted: deletions }) };
-        const manifest = { app: "infinite-canvas", version: 2, domain: wireId, exportedAt: new Date().toISOString(), data, files: prepared.files };
+        const manifest = { app: "wuxiantv", version: 2, domain: wireId, exportedAt: new Date().toISOString(), data, files: prepared.files };
         const file = new Blob([JSON.stringify(manifest)], { type: "application/json" });
         report("上传清单", "active");
         signal.throwIfAborted();

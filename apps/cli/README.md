@@ -12,7 +12,7 @@ CLI 是完整的本地工作台，拥有独立的界面入口、路由和构建�
 npx -y @basketikun/infinite-canvas@latest serve --data-dir ~/Canvas --open
 ```
 
-默认目录是 `~/.infinite-canvas/workspace`，默认端口是 `17371`；需要时使用 `--port`。不传 `--open` 时在浏览器打开终端显示的「打开地址」即可。
+默认目录是 `~/.wuxiantv/workspace`，默认端口是 `17371`；需要时使用 `--port`。不传 `--open` 时在浏览器打开终端显示的「打开地址」即可。
 
 从源码启动（在仓库根目录）：
 
@@ -31,7 +31,7 @@ pnpm dev --data-dir ~/Canvas --open
 
 ## MCP 连接
 
-内置聊天无需 MCP。外部 Agent 使用页面「设置 → Agent配置」或终端输出的 MCP 配置：`mcp` 子命令读取 `~/.infinite-canvas/canvas-mcp.json`，连接已经启动的服务。
+内置聊天无需 MCP。外部 Agent 使用页面「设置 → Agent配置」或终端输出的 MCP 配置：`mcp` 子命令读取 `~/.wuxiantv/canvas-mcp.json`，连接已经启动的服务。
 
 ```bash
 npx -y @basketikun/infinite-canvas@latest mcp

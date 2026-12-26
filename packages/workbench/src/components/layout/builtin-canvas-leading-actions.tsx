@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@infinite-canvas/plugin-sdk/ui/popover";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@infinite-canvas/plugin-sdk/ui/tooltip";
-import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ArrowLeft, Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import type { PluginContext } from "@infinite-canvas/plugin-sdk";
 import type { ScopeBinding } from "@infinite-canvas/plugin-sdk/runtime";
 import { applicationActions } from "@infinite-canvas/plugin-sdk/builtin";
@@ -26,6 +27,7 @@ export function registerBuiltinCanvasLeadingActions() {
                 if (target.region !== "canvas-leading") return [...items];
                 const canvasScope = target.canvasScope!;
                 return [
+                    { id: "builtin:exit-canvas", type: "content", title: "退出画布", content: <CanvasExitAction ctx={ctx} canvasScope={canvasScope} /> },
                     { id: "builtin:side-panel", type: "content", title: "画布面板", content: <CanvasSidePanelAction ctx={ctx} canvasScope={canvasScope} /> },
                     { id: "builtin:project-menu", type: "content", title: "画布菜单", content: <CanvasProjectMenu ctx={ctx} canvasScope={canvasScope} /> },
                     { id: "builtin:project-title", type: "content", title: "画布名称与保存状态", content: <CanvasProjectTitle ctx={ctx} canvasScope={canvasScope} /> },
@@ -34,6 +36,25 @@ export function registerBuiltinCanvasLeadingActions() {
             },
         },
     });
+}
+
+function CanvasExitAction({ ctx, canvasScope }: CanvasActionProps) {
+    const navigate = useNavigate();
+    const theme = canvasThemes[useThemeStore((state) => state.theme)];
+    return <TooltipProvider delayDuration={200} skipDelayDuration={0}><Tooltip><TooltipTrigger asChild>
+        <button
+            type="button"
+            onClick={() => {
+                if (ctx.signal.aborted || canvasScope.signal.aborted) return;
+                navigate("/canvas");
+            }}
+            aria-label="退出画布"
+            className="flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-xs font-medium whitespace-nowrap transition hover:brightness-95 active:scale-[.97]"
+            style={{ color: theme.node.text, borderColor: theme.toolbar.border, background: theme.toolbar.panel }}
+        >
+            <ArrowLeft className="size-3.5" />退出画布
+        </button>
+    </TooltipTrigger><TooltipContent side="bottom">保存并返回画布列表</TooltipContent></Tooltip></TooltipProvider>;
 }
 
 function CanvasSidePanelAction({ ctx, canvasScope }: CanvasActionProps) {

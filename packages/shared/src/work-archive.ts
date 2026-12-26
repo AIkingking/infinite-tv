@@ -31,7 +31,7 @@ export type ArchiveEntry = z.infer<typeof entrySchema>;
 export type ArchiveInstall = { target: ArchiveTarget; files: ArchiveFile[] };
 export type WorkArchive = { entries: ArchiveEntry[]; files: ArchiveFile[] };
 const fileSchema = z.object({ resource: archiveResourceSchema, path: id, mime: z.string(), bytes: z.number().int().nonnegative() }).strict();
-const manifest = z.object({ app: z.literal("infinite-canvas"), version: z.literal(4), entries: z.array(entrySchema).nonempty(), files: z.array(fileSchema) }).strict();
+const manifest = z.object({ app: z.literal("wuxiantv"), version: z.literal(4), entries: z.array(entrySchema).nonempty(), files: z.array(fileSchema) }).strict();
 const installation = z.object({ target: targetSchema, files: z.array(fileSchema) }).strict();
 
 export function archiveResourceId(resource: ArchiveResource) {
@@ -141,7 +141,7 @@ function decode<T extends { files: z.infer<typeof fileSchema>[] }>(bytes: Uint8A
 
 export async function encodeWorkArchive(archive: WorkArchive) {
     const data = validateArchiveData(() => {
-        const metadata = { app: "infinite-canvas", version: 4, entries: archive.entries, files: fileTable(archive.files) };
+        const metadata = { app: "wuxiantv", version: 4, entries: archive.entries, files: fileTable(archive.files) };
         if (!manifest.safeParse(metadata).success) throw new StorageError("STORAGE_INVALID");
         assertFiles(archive.entries, archive.files);
         return metadata;

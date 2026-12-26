@@ -11,11 +11,11 @@ import { DEFAULT_PORT, saveConfig } from "@infinite-canvas/server/config";
 import { StorageError } from "@infinite-canvas/shared/storage-data";
 
 export async function runCli(web: LocalWeb, entryUrl: string) {
-    const desktop = process.env.INFINITE_CANVAS_DESKTOP_HOST === "1" && typeof process.send === "function";
+    const desktop = process.env.WUXIANTV_DESKTOP_HOST === "1" && typeof process.send === "function";
     try {
         const { values, positionals } = parseArgs({
             allowPositionals: true,
-            options: { registry: { type: "string" }, "data-dir": { type: "string", default: path.join(homedir(), ".infinite-canvas", "workspace") }, port: { type: "string", default: String(DEFAULT_PORT) }, open: { type: "boolean" }, "skip-plugins": { type: "boolean" }, help: { type: "boolean", short: "h" }, debug: { type: "boolean" } },
+            options: { registry: { type: "string" }, "data-dir": { type: "string", default: path.join(homedir(), ".wuxiantv", "workspace") }, port: { type: "string", default: String(DEFAULT_PORT) }, open: { type: "boolean" }, "skip-plugins": { type: "boolean" }, help: { type: "boolean", short: "h" }, debug: { type: "boolean" } },
         });
         if (values.help) {
             console.log("用法：infinite-canvas serve [--data-dir <目录>] [--port <端口>] [--open] [--skip-plugins]\n      infinite-canvas mcp\n      infinite-canvas plugin add|update|remove|enable|disable|list|registry\n\nserve 启动画布并把业务数据保存在目录中；mcp 连接已启动的服务。\n--skip-plugins 本次跳过第三方插件启动，保留数据和启用选择，可在插件设置中逐个重新启用。\n需要 Node.js 22 或更高版本。按 Ctrl+C 停止服务。");
@@ -59,7 +59,7 @@ export async function runCli(web: LocalWeb, entryUrl: string) {
                 return;
             }
             console.log(`无限TV\n打开地址：${service.url}\n数据目录：${dataDirectory}\nMCP 地址：${service.url}/mcp`);
-            console.log(JSON.stringify({ mcpServers: { "infinite-canvas": mcp } }, null, 2));
+            console.log(JSON.stringify({ mcpServers: { "wuxiantv": mcp } }, null, 2));
             if (values.open) await open(service.url).catch(() => console.error("未能自动打开浏览器，请复制上方地址打开。"));
         } else {
             throw new Error("INVALID_COMMAND");

@@ -12,7 +12,7 @@ import { readMediaBlob, uploadMediaFile } from "@workbench/services/file-storage
 import { appendImportedAssets, flushAssetWrites, useAssetStore, type Asset, type AssetFolder } from "@workbench/stores/use-asset-store";
 
 const manifestSchema = z.object({
-    app: z.literal("infinite-canvas"), version: z.literal(2), exportedAt: z.string(),
+    app: z.literal("wuxiantv"), version: z.literal(2), exportedAt: z.string(),
     assets: z.array(assetSchema),
     folders: z.array(assetFolderSchema).optional(),
     files: z.array(z.object({
@@ -44,7 +44,7 @@ export async function exportAssets(assets: Asset[], filename: string, signal?: A
         if (result.status === "rejected") throw result.reason;
         return result.value;
     });
-    const data = { app: "infinite-canvas", version: 2, exportedAt: new Date().toISOString(), assets: snapshot, folders: structuredClone(folders), files: files.map(({ file }) => file) };
+    const data = { app: "wuxiantv", version: 2, exportedAt: new Date().toISOString(), assets: snapshot, folders: structuredClone(folders), files: files.map(({ file }) => file) };
     const zip = await createZip([{ name: "assets.json", data: JSON.stringify(data, null, 2) }, ...files.map(({ file, blob }) => ({ name: file.path, data: blob }))]);
     signal?.throwIfAborted();
     saveAs(zip, filename);

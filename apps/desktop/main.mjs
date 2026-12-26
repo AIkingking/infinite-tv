@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { appendFileSync } from "node:fs";
 
-const BOOT_LOG = process.env.INFINITE_CANVAS_BOOT_LOG || "";
+const BOOT_LOG = process.env.WUXIANTV_BOOT_LOG || "";
 function bootLog(message) {
     if (!BOOT_LOG) return;
     try { appendFileSync(BOOT_LOG, `${new Date().toISOString()} ${message}\n`); } catch {}
@@ -72,7 +72,7 @@ void app.whenReady().then(() => {
     host = fork(join(cli, app.isPackaged ? "dist/index.js" : "src/dev.ts"), args, {
         execPath: process.execPath,
         execArgv: app.isPackaged ? [] : ["--import", pathToFileURL(createRequire(join(cli, "package.json")).resolve("tsx")).href],
-        env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", INFINITE_CANVAS_DESKTOP_HOST: "1" },
+        env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", WUXIANTV_DESKTOP_HOST: "1" },
         stdio: ["ignore", "inherit", "inherit", "ipc"],
     });
     host.on("message", (message) => {

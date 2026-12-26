@@ -20,7 +20,7 @@ const builtins: Tool[] = toolNames.map(name => {
 });
 
 export function createCanvasMcpServer(callTool: CallTool, listPlugins: (signal: AbortSignal) => Promise<AgentToolDescriptor[]> = async () => []) {
-    const server = new Server({ name: "infinite-canvas", version: VERSION }, { capabilities: { tools: {} }, instructions: AGENT_PROMPT });
+    const server = new Server({ name: "wuxiantv", version: VERSION }, { capabilities: { tools: {} }, instructions: AGENT_PROMPT });
     server.setRequestHandler(ListToolsRequestSchema, async (_, { signal }) => {
         const plugins = (await listPlugins(signal)).map(({ name, description, binding, inputSchema, outputSchema, readOnly }) => ({
             name, description, outputSchema, annotations: { readOnlyHint: readOnly },
