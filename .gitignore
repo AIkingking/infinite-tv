@@ -1,0 +1,27 @@
+.next/
+out/
+node_modules/
+.pnpm-store/
+.env*
+!.env.example
+data/
+*.log
+*.tsbuildinfo
+.DS_Store
+.idea
+apps/web/dist
+
+**/dist
+packages/workbench/public/plugins
+apps/cli/agent-instructions.md
+
+# 无限TV 本地构建与发布产物（不入库）
+apps/desktop/_old/
+release/
+.npmrc
+desktop-boot.log
+dev-boot.log
+build.log
+dev.log
+app-shot.png
+.git-upstream-backup/
